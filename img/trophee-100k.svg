@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380">
+<defs>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".35" stop-color="#9aa0a8"/><stop offset=".55" stop-color="#e9ebee"/><stop offset=".8" stop-color="#7d838c"/><stop offset="1" stop-color="#d6d9dd"/></linearGradient>
+<linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dfe2e6"/><stop offset=".5" stop-color="#b9bec5"/><stop offset="1" stop-color="#eceef1"/></linearGradient>
+<linearGradient id="em" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8e949c"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<rect x="6" y="6" width="288" height="368" rx="6" fill="url(#fr)"/>
+<rect x="22" y="22" width="256" height="336" rx="3" fill="#1b1d22"/>
+<rect x="30" y="30" width="240" height="320" rx="2" fill="url(#pn)"/>
+<circle cx="150" cy="150" r="62" fill="url(#em)" stroke="#a7acb3" stroke-width="2"/>
+<circle cx="150" cy="150" r="52" fill="#c7cbd1"/>
+<path d="M134 122 L180 150 L134 178 Z" fill="url(#em)" stroke="#9aa0a8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="150" y="258" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="44" fill="#6d737b">100K</text>
+<text x="150" y="292" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="15" letter-spacing="5" fill="#7d838c">DABSON</text>
+<text x="150" y="314" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" letter-spacing="3" fill="#8e949c">ABONNÉS</text>
+<rect x="30" y="30" width="80" height="320" fill="url(#sh)" opacity=".5" transform="skewX(-18) translate(60 0)"/>
+</svg>

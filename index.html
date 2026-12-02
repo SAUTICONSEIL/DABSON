@@ -215,6 +215,10 @@ b,strong{font-weight:800}
 .count span{color:var(--mute);font-size:13px}
 .extra{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .extra>div{border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:24px;display:flex;gap:18px;align-items:center}
+.trophy img{width:clamp(130px,14vw,190px);flex:none;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5));transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.trophy:hover img{transform:translateY(-6px) rotate(-2deg)}
+.trophy h4{font-family:var(--cond);font-size:clamp(34px,3vw,48px);text-transform:uppercase;margin:12px 0 6px;line-height:.9}
+.trophy p b{color:var(--txt)}
 .extra .ic{flex:none;width:58px;height:58px;border-radius:14px;background:var(--txt);color:var(--bg);display:grid;place-items:center}
 .extra h4{font-size:20px;font-weight:800;margin-bottom:4px}
 .extra p{color:var(--mute);line-height:1.45}
@@ -260,11 +264,6 @@ b,strong{font-weight:800}
 
 .credits{text-align:center;padding:clamp(100px,14vw,200px) var(--pad);position:relative}
 .credits__t{font-size:15px;color:var(--mute);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
-.credits__list{margin:40px auto 0;max-width:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0}
-.credits__list span{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:clamp(34px,4.6vw,76px);line-height:1.05;padding:0 .35em;color:rgba(240,237,230,.24);transition:color .3s}
-.credits__list span:hover{color:var(--txt)}
-.credits__list span.lit{color:var(--txt)}
-.credits__list span:not(:last-child):after{content:"·";margin-left:.35em;color:rgba(240,237,230,.16)}
 .feat{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:70px;text-align:left}
 .feat div{background:var(--bg2);border-radius:14px;padding:18px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
 .feat strong{font-size:18px;font-weight:800}
@@ -413,8 +412,6 @@ b,strong{font-weight:800}
 .vid:hover .prog i{width:100%;transition:width 4s linear}
 
 @keyframes kb{to{transform:scale(1.14) translate(-3%,-2%)}}
-.credits__list span{cursor:pointer}
-.credits__list span.hit{animation:hit .5s cubic-bezier(.3,1.8,.5,1);color:var(--blue)}
 @keyframes hit{40%{transform:scale(1.25) rotate(-4deg)}}
 .kb-hint{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:1px 6px;box-shadow:inset 0 0 0 1px var(--line2);margin-left:4px}
 
@@ -441,6 +438,18 @@ html.lenis,html.lenis body{height:auto}
 .fans__txt p b{color:var(--txt)}
 @media (max-width:900px){.fans{grid-template-columns:1fr 1fr}.fans__txt{grid-column:1/-1}}
 
+.credits__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-width:1200px;margin:40px auto 0}
+.brand{background:var(--bg2);border-radius:14px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),background .3s;cursor:pointer}
+.brand.in{opacity:1;transform:none}
+.brand span{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;color:var(--txt)}
+.brand:hover{background:#1c1c20}
+.brand.has-logo{background:#fff;grid-column:span 2}
+.brand.has-logo:hover{background:#fff}
+.brand.has-logo img{max-height:54px;max-width:85%;object-fit:contain}
+.brand.has-logo span{font-family:var(--sans);font-size:11px;font-weight:700;color:#555;letter-spacing:.06em}
+.brand.hit{animation:hit .5s cubic-bezier(.3,1.8,.5,1)}
+@media (max-width:560px){.credits__list{grid-template-columns:1fr 1fr}.brand span{font-size:22px}}
+
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv,.vid{opacity:1;transform:none}.lines .l>span,.hero__name span b{transform:none}.phone{opacity:1;transform:none}}
 </style>
 </head>
@@ -456,7 +465,6 @@ html.lenis,html.lenis body{height:auto}
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zM12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zM17.3 6.4h.01"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></symbol>
-  <symbol id="i-snap" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8c2.8 0 5 2 5 5.2v2.2c.5.2 1.1 0 1.6-.2.6-.2 1 .6.5 1-.6.5-1.6.8-2.2 1.1.6 1.6 1.8 3 3.6 3.6.5.2.4.8 0 1-.8.3-1.6.4-2.1.6-.2.5-.1 1.2-.8 1.1-.8-.1-1.7-.4-2.7.1-.9.5-1.6 1.6-2.9 1.6s-2-1.1-2.9-1.6c-1-.5-1.9-.2-2.7-.1-.7.1-.6-.6-.8-1.1-.5-.2-1.3-.3-2.1-.6-.4-.2-.5-.8 0-1 1.8-.6 3-2 3.6-3.6-.6-.3-1.6-.6-2.2-1.1-.5-.4-.1-1.2.5-1 .5.2 1.1.4 1.6.2V8c0-3.2 2.2-5.2 5-5.2z"/></symbol>
 </svg>
 
 <div class="intro-scr" id="introScr">
@@ -640,7 +648,7 @@ html.lenis,html.lenis body{height:auto}
     <div class="s2__img"><img src="img/studio-bras.jpg" alt="Dabson"></div>
   </div>
   <div class="extra">
-    <div class="rv"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><div><h4>Trophée YouTube 100K</h4><p>Le cap des 100 000 abonnés est franchi sur la chaîne.</p></div></div>
+    <div class="rv trophy"><img src="img/trophee-100k.svg" alt="Trophée YouTube 100K"><div><span class="cap bl tilt">YouTube</span><h4>Trophée 100K</h4><p>Le cap des <b>100 000 abonnés</b> est franchi sur la chaîne. La chaîne compte aujourd'hui <b>plus de 110K abonnés</b>.</p></div></div>
     <div class="rv"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><div><h4>Vidéaste d'Inadebelle</h4><p>Derrière la caméra de la créatrice et webactiviste Inadebelle.</p></div></div>
   </div>
 </section>
@@ -839,7 +847,7 @@ function renderFeed(k){
 tabs("#feedTabs",renderFeed);
 fetch("data/videos.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j.videos&&j.videos.length)VIDEOS=j.videos;applyProfiles(j.profiles);if(j.updated)$("#syncTxt").textContent="Flux connecté · mis à jour le "+fmtDate(j.updated)}).catch(()=>{}).finally(()=>{const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting){renderFeed("all");fio.disconnect()}},{threshold:.1});fio.observe($("#videos"))});
 
-(function credits(){const B=["Samsung","Rexona","Infinix","Close up","Xiaomi","Yango","Kadolo","ZTE","Ivoire360","Itel","YEMAG","Nafolo","Kimia Lite","Redmi","Kiabi","Blackview","MTN"];const box=$("#credits");box.innerHTML=B.map(n=>`<span>${n}</span>`).join("");const sp=$$("span",box);let k=0;setInterval(()=>{sp.forEach(s=>s.classList.remove("lit"));sp[k%sp.length].classList.add("lit");k+=5},900)})();
+(function credits(){const B=[["Samsung"],["Rexona"],["Infinix"],["Close up"],["Xiaomi"],["Redmi"],["Yango"],["Kadolo"],["ZTE"],["Ivoire360"],["Itel"],["YEMAG"],["Nafolo"],["Kimia Lite"],["Kiabi"],["Blackview"],["MTN"],["Restaurant 25/8"],["Ivoire Beverage Company","img/logo-ivoire-beverage.jpg"]];const box=$("#credits");box.innerHTML=B.map(([n,l])=>`<div class="brand${l?" has-logo":""}">${l?`<img src="${l}" alt="${n}">`:""}<span>${n}</span></div>`).join("");const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$(".brand",box).forEach((b,k)=>setTimeout(()=>b.classList.add("in"),k*45));io2.disconnect()}},{threshold:.15});io2.observe(box)})();
 
 $$(".acc button").forEach(b=>b.addEventListener("click",()=>b.parentElement.classList.toggle("open")));
 
@@ -924,7 +932,7 @@ $$("[data-copy]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e
     const pill=$("#pill");let x=innerWidth/2,y=innerHeight/2,px=x,py=y;
     addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY});
     (function l(){px+=(x-px)*.22;py+=(y-py)*.22;pill.style.left=px+"px";pill.style.top=py+"px";requestAnimationFrame(l)})();
-    const M=[["#phone","Double clic ♥",0],[".stk","Glisse moi",1],[".vid","Regarder ▶",0],[".fmt","Demander ↗",1],[".serie","Voir la série",0],[".shot","Coulisses",0],[".hero__name","Clique !",1],[".visor","Attrape la !",1],[".rt","Voir le compte ↗",0],[".credits__list span","Boost !",1]];
+    const M=[["#phone","Double clic ♥",0],[".stk","Glisse moi",1],[".vid","Regarder ▶",0],[".fmt","Demander ↗",1],[".serie","Voir la série",0],[".shot","Coulisses",0],[".hero__name","Clique !",1],[".visor","Attrape la !",1],[".rt","Voir le compte ↗",0],[".brand","Boost !",1]];
     document.addEventListener("mouseover",e=>{let hit=null;for(const m of M){const el=e.target.closest(m[0]);if(el){hit=[el,m];break}}
       if(hit){pill.textContent=hit[1][1];pill.classList.add("on");pill.classList.toggle("bl",!!hit[1][2]);hit[0].classList.add("curnone")}else{pill.classList.remove("on","bl");pill.textContent=""}});
     const hero=$("#accueil"),ph=$("#phone").parentElement,nm=$(".hero__name"),kp=$(".hero__r");
@@ -942,7 +950,7 @@ $$("[data-copy]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();e
   const obs=()=>$$("#feed .vid:not([data-p])").forEach(v=>{v.dataset.p=1;const p=document.createElement("span");p.className="prog";p.innerHTML="<i></i>";v.appendChild(p)});
   new MutationObserver(obs).observe($("#feed"),{childList:true});obs();
 
-  $("#credits").addEventListener("click",e=>{const sp=e.target.closest("span");if(!sp)return;sp.classList.remove("hit");void sp.offsetWidth;sp.classList.add("hit");const r=sp.getBoundingClientRect();window.boom&&boom(r,["💙","🔥","✨"],10);say(sp.textContent+" a été boosté","🚀")});
+  $("#credits").addEventListener("click",e=>{const sp=e.target.closest(".brand");if(!sp)return;sp.classList.remove("hit");void sp.offsetWidth;sp.classList.add("hit");const r=sp.getBoundingClientRect();window.boom&&boom(r,["💙","🔥","✨"],10);say(sp.querySelector("span").textContent+" a été boosté","🚀")});
 
   const got=new Set(),hunt=$("#hunt"),hn=$("#huntN");
   const hio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){hunt.classList.add("show");hio.disconnect();say("3 visières sont cachées sur le site, trouve les !","👀")}},{threshold:.4});
