@@ -441,6 +441,7 @@ html.lenis,html.lenis body{height:auto}
 .credits__list{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-width:1200px;margin:40px auto 0}
 .brand{background:var(--bg2);border-radius:14px;height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),background .3s;cursor:pointer}
 .brand.in{opacity:1;transform:none}
+.brand.wide{grid-column:span 2}
 .brand span{font-family:var(--cond);font-weight:800;text-transform:uppercase;font-size:26px;line-height:1;color:var(--txt)}
 .brand:hover{background:#1c1c20}
 .brand.has-logo{background:#fff;grid-column:span 2}
@@ -578,7 +579,7 @@ html.lenis,html.lenis body{height:auto}
   <div class="fans">
     <figure class="rv"><img src="img/fan-dessin.jpg" alt="Portrait de Dabson dessiné par un fan"><figcaption><span class="cap tilt">dessiné par un fan</span></figcaption></figure>
     <figure class="rv"><img src="img/fan-ecran.jpg" alt="Dabson en fond d'écran"><figcaption><span class="cap tilt">en fond d'écran</span></figcaption></figure>
-    <div class="fans__txt rv"><h3>Ses<br>boostés</h3><p>Une communauté qui ne se contente pas de regarder : <b>elle le dessine, le met en fond d'écran</b> et reprend ses phrases au quotidien. Une marque associée à Dabson parle à un public <b>déjà attaché</b>.</p></div>
+    <div class="fans__txt rv"><h3>Mes<br>boostés</h3><p>Une communauté qui ne se contente pas de regarder : <b>elle le dessine, le met en fond d'écran</b> et reprend ses phrases au quotidien. Une marque associée à Dabson parle à un public <b>déjà attaché</b>.</p></div>
   </div>
 </section>
 
@@ -847,7 +848,7 @@ function renderFeed(k){
 tabs("#feedTabs",renderFeed);
 fetch("data/videos.json",{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject()).then(j=>{if(j.videos&&j.videos.length)VIDEOS=j.videos;applyProfiles(j.profiles);if(j.updated)$("#syncTxt").textContent="Flux connecté · mis à jour le "+fmtDate(j.updated)}).catch(()=>{}).finally(()=>{const fio=new IntersectionObserver(es=>{if(es[0].isIntersecting){renderFeed("all");fio.disconnect()}},{threshold:.1});fio.observe($("#videos"))});
 
-(function credits(){const B=[["Samsung"],["Rexona"],["Infinix"],["Close up"],["Xiaomi"],["Redmi"],["Yango"],["Kadolo"],["ZTE"],["Ivoire360"],["Itel"],["YEMAG"],["Nafolo"],["Kimia Lite"],["Kiabi"],["Blackview"],["MTN"],["Restaurant 25/8"],["Ivoire Beverage Company","img/logo-ivoire-beverage.jpg"]];const box=$("#credits");box.innerHTML=B.map(([n,l])=>`<div class="brand${l?" has-logo":""}">${l?`<img src="${l}" alt="${n}">`:""}<span>${n}</span></div>`).join("");const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$(".brand",box).forEach((b,k)=>setTimeout(()=>b.classList.add("in"),k*45));io2.disconnect()}},{threshold:.15});io2.observe(box)})();
+(function credits(){const B=[["Samsung"],["Rexona"],["Infinix"],["Close up"],["Xiaomi"],["Redmi"],["Yango"],["Kadolo"],["ZTE"],["Ivoire360"],["Itel"],["YEMAG"],["Nafolo"],["Kimia Lite"],["Kiabi"],["Blackview"],["MTN"],["Restaurant 25/8"],["Ivoire Beverage Company"]];const box=$("#credits");box.innerHTML=B.map(([n,l])=>`<div class="brand${l?" has-logo":""}${n.length>16?" wide":""}">${l?`<img src="${l}" alt="${n}">`:""}<span>${n}</span></div>`).join("");const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){$$(".brand",box).forEach((b,k)=>setTimeout(()=>b.classList.add("in"),k*45));io2.disconnect()}},{threshold:.15});io2.observe(box)})();
 
 $$(".acc button").forEach(b=>b.addEventListener("click",()=>b.parentElement.classList.toggle("open")));
 
